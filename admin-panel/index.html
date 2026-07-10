@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MoveEasy Admin</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="login-view" class="login-screen">
+  <div class="login-card">
+    <h1>MoveEasy Admin</h1>
+    <p class="subtitle">Packers &amp; Movers platform control panel</p>
+    <input id="login-email" type="email" placeholder="Admin email" />
+    <input id="login-password" type="password" placeholder="Password" />
+    <button id="login-btn">Log in</button>
+    <p id="login-error" class="error-text"></p>
+    <p class="hint">Requires a user with <code>role: "admin"</code> in the database. See backend/utils/seed.js.</p>
+  </div>
+</div>
+
+<div id="app-view" class="app-shell hidden">
+  <aside class="sidebar">
+    <div class="brand">MoveEasy<span>Admin</span></div>
+    <nav>
+      <button class="nav-item active" data-view="dashboard">📊 Dashboard</button>
+      <button class="nav-item" data-view="movers">🚚 Mover Verification</button>
+      <button class="nav-item" data-view="users">👤 Users</button>
+      <button class="nav-item" data-view="bookings">📦 Bookings</button>
+    </nav>
+    <button id="logout-btn" class="logout-btn">Log out</button>
+  </aside>
+
+  <main class="content">
+    <section id="view-dashboard" class="view">
+      <h2>Platform overview</h2>
+      <div class="stat-grid" id="stat-grid"></div>
+    </section>
+
+    <section id="view-movers" class="view hidden">
+      <h2>Movers pending verification</h2>
+      <div id="movers-list" class="list"></div>
+    </section>
+
+    <section id="view-users" class="view hidden">
+      <div class="view-header">
+        <h2>Users</h2>
+        <select id="user-role-filter">
+          <option value="">All roles</option>
+          <option value="customer">Customers</option>
+          <option value="mover">Movers</option>
+        </select>
+      </div>
+      <table class="data-table" id="users-table">
+        <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Role</th><th>Status</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section id="view-bookings" class="view hidden">
+      <div class="view-header">
+        <h2>Bookings</h2>
+        <select id="booking-status-filter">
+          <option value="">All statuses</option>
+          <option value="requested">Requested</option>
+          <option value="quoted">Quoted</option>
+          <option value="assigned">Assigned</option>
+          <option value="in_transit">In transit</option>
+          <option value="completed">Completed</option>
+          <option value="cancelled">Cancelled</option>
+        </select>
+      </div>
+      <table class="data-table" id="bookings-table">
+        <thead><tr><th>Route</th><th>Customer</th><th>Mover</th><th>Move date</th><th>Price</th><th>Status</th><th>Documents</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+</div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
